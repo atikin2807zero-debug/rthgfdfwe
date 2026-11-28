@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сырянов Никита Леонидович — веб-разработчик</title>
+<meta name="description" content="Портфолио начинающего веб-разработчика Сырянова Никиты: вёрстка, интерфейсы, учебные и pet-проекты. Санкт-Петербург.">
+<style>
+  :root{
+    --bg:#0f1220; --card:#1a1f33; --text:#e8eaf6; --muted:#9aa3c0;
+    --accent:#6c63ff; --accent2:#22d3ee; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  section{padding:70px 20px;max-width:1000px;margin:0 auto}
+  h1{font-size:2.4rem;line-height:1.2}
+  h2{font-size:1.7rem;margin-bottom:24px;color:var(--accent)}
+  p{color:var(--muted)}
+  /* ---- Меню ---- */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,18,32,.92);backdrop-filter:blur(6px);
+      border-bottom:1px solid #2a2f4a}
+  .menu{max-width:1000px;margin:0 auto;display:flex;gap:8px;padding:14px 20px;flex-wrap:wrap}
+  .menu a{color:var(--text);padding:8px 14px;border-radius:8px;transition:.3s}
+  .menu a:hover,.menu a.active{background:var(--accent);color:#fff}
+
+  /* ---- Hero ---- */
+  .hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;
+        background:linear-gradient(135deg,#1a1f33 0%,#0f1220 60%)}
+  .hero .btn{display:inline-block;margin-top:22px;background:var(--accent);color:#fff;
+        padding:12px 26px;border-radius:10px;font-weight:600;transition:.3s}
+  .hero .btn:hover{background:var(--accent2);color:#0f1220}
+  .accent{color:var(--accent2)}
+
+  /* ---- Обо мне ---- */
+  .about{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+  .about img{width:260px;height:260px;object-fit:cover;border-radius:var(--radius);
+        border:3px solid var(--accent)}
+  .about .info{flex:1;min-width:260px}
+
+  /* ---- Галерея (CSS Grid) ---- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;
+        border:1px solid #2a2f4a;transition:.3s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card svg{display:block;width:100%;height:auto}
+  .card .cap{padding:12px 14px;font-size:.95rem;color:var(--muted)}
+
+  /* ---- Форма ---- */
+  form{background:var(--card);padding:28px;border-radius:var(--radius);
+       display:flex;flex-direction:column;gap:14px;max-width:520px}
+  label{font-size:.95rem}
+  input,textarea{background:#0f1220;border:1px solid #2a2f4a;border-radius:8px;
+       padding:12px;color:var(--text);font:inherit}
+  input:focus,textarea:focus{outline:2px solid var(--accent)}
+  input.invalid{outline:2px solid #ef4444}
+  .err{color:#ef4444;font-size:.85rem;display:none}
+  form button{background:var(--accent);color:#fff;border:none;padding:13px;border-radius:8px;
+       font-weight:600;cursor:pointer;transition:.3s}
+  form button:hover{background:var(--accent2);color:#0f1220}
+  .ok{color:#22c55e;display:none}
+
+  /* ---- Футер ---- */
+  footer{background:#0b0e1a;border-top:1px solid #2a2f4a;padding:32px 20px;text-align:center}
+  .soc{display:flex;justify-content:center;gap:18px;margin:14px 0}
+  .soc a svg{width:30px;height:30px;fill:var(--muted);transition:.3s}
+  .soc a:hover svg{fill:var(--accent2)}
+  footer .copy{color:var(--muted);font-size:.9rem}
+  footer a{color:var(--accent2)}
+
+  /* ---- Адаптивность ---- */
+  @media(max-width:720px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:1.8rem}
+  }
+  @media(max-width:480px){
+    .grid{grid-template-columns:1fr}
+    .about{justify-content:center;text-align:center}
+    section{padding:50px 16px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="menu">
+    <a href="#home" class="active">Главная</a>
+    <a href="#about">Обо мне</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+</nav>
+
+<header id="home" class="hero">
+  <section style="padding-top:0">
+    <h1>Привет, я <span class="accent">Сырянов Никита</span></h1>
+    <p>Начинающий веб-разработчик из Санкт-Петербурга. Верстаю адаптивные сайты на HTML, CSS и JavaScript, изучаю React. Сейчас открыт к учебным и pet-проектам.</p>
+    <a href="#portfolio" class="btn">Смотреть работы</a>
+  </section>
+</header>
+
+<section id="about">
+  <h2>Обо мне</h2>
+  <div class="about">
+    <!-- ЗАМЕНИТЕ src на своё оригинальное фото (например, me.jpg) -->
+    <img src="data:image/svg+xml;utf8,<svg xmlns='1000023149.jpg' width='400' height='400'><rect width='400' height='400' fill='%231a1f33'/><circle cx='200' cy='150' r='60' fill='%236c63ff'/><path d='M80 400c0-70 54-120 120-120s120 50 120 120z' fill='%236c63ff'/><text x='200' y='60' fill='%239aa3c0' font-size='22' text-anchor='middle' font-family='Arial'>Ваше фото</text></svg>" alt="Фото Сырянова Никиты">
+    <div class="info">
+      <p>Студент направления «Техническая эксплуатация и восстановление электросистем пилотажно-навигационных комплексов», увлекаюсь фронтенд-разработкой. Люблю превращать макеты в живые интерфейсы и следить за тем, чтобы сайты одинаково хорошо выглядели на большом мониторе и на экране телефона.</p>
+      <p>В свободное время делаю pet-проекты за счет своих обширных познаний: от телеграм-бота для расписания и структурирования занятий до мини-игры на JavaScript. Здесь собрано небольшое количество работ, которые я считаю показательными в области моих знаний и умений.</p>
+      <p>Технологии: HTML5, CSS3, JavaScript, Git, Figma, базовый Python.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>Портфолио</h2>
+  <div class="grid">
+    <!-- ЗАМЕНИТЕ содержимое .card на свои работы (скриншоты/фото, 3-5 штук) -->
+    <div class="card">
+      <svg viewBox='0 0 300 200' xmlns='1000030443.jpg'><rect width='300' height='200' fill='%236c63ff'/><rect x='30' y='40' width='240' height='30' rx='6' fill='white' opacity='.85'/><rect x='30' y='85' width='150' height='12' rx='6' fill='white' opacity='.5'/><rect x='30' y='105' width='180' height='12' rx='6' fill='white' opacity='.35'/></svg>
+      <div class="cap">Лендинг студенческого клуба</div>
+    </div>
+    <div class="card">
+      <svg viewBox='0 0 300 200' xmlns='1000030444.jpg'><rect width='300' height='200' fill='%2322d3ee'/><rect x='40' y='30' width='100' height='140' rx='10' fill='%230f1220' opacity='.8'/><rect x='160' y='30' width='100' height='140' rx='10' fill='%230f1220' opacity='.5'/></svg>
+      <div class="cap">Приложение-список задач</div>
+    </div>
+    <div class="card">
+      <svg viewBox='0 0 300 200' xmlns='1000030445.jpg'><rect width='300' height='200' fill='%23f472b6'/><polyline points='20,170 80,110 140,140 200,60 280,90' stroke='white' stroke-width='6' fill='none' opacity='.8'/></svg>
+      <div class="cap">Дашборд учебной статистики</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <h2>Контакты</h2>
+  <p>Если у вас есть идея или проект какого либо интересного направления, требующий тчательной проработки:( от дизайна, типа, вида, до заключительных правок) — напишите мне, отвечаю обычно в течение дня, но иногда приходится ждать дольше из-за огромного количества работы в университете.</p>
+  <form id="form" novalidate>
+    <label for="name">Имя</label>
+    <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com">
+    <span class="err" id="errEmail">Ошибка: в адресе почты должен быть символ @</span>
+    <label for="msg">Сообщение</label>
+    <textarea id="msg" name="msg" rows="4" required placeholder="Расскажите о задаче"></textarea>
+    <button type="submit">Отправить</button>
+    <span class="ok" id="ok">Спасибо! Сообщение отправлено.</span>
+  </form>
+</section>
+
+<footer>
+  <div class="soc">
+    <a href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+    </a>
+    <a href="https://t.me/username" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.9 4.3 2.9 11.6c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.9 5.7c.2.6.4.8 1 .8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.4-15.6c.3-1.3-.5-1.9-1.1-1.3zM8.6 14.4l9.7-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.5-1.7-5z"/></svg>
+    </a>
+  </div>
+  <p class="copy">
+    &copy; 2026 Сырянов Никита &middot;
+    <a href="tel:+79991234567">+7 914 278 50 82</a> &middot;
+    <a href="mailto:example@mail.ru">vsacaiysychina32231.p@gmail.com</a>
+  </p>
+</footer>
+
+<script>
+  // Валидация email (проверка на наличие @)
+  const form = document.getElementById('form');
+  const email = document.getElementById('email');
+  const err = document.getElementById('errEmail');
+  const ok = document.getElementById('ok');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const msg  = document.getElementById('msg').value.trim();
+
+    if (!email.value.includes('@') || email.value.trim().length < 5) {
+      err.style.display = 'inline';
+      email.classList.add('invalid');
+      email.focus();
+      return;
+    }
+    err.style.display = 'none';
+    email.classList.remove('invalid');
+
+    if (!name || !msg) {
+      alert('Пожалуйста, заполните все поля формы.');
+      return;
+    }
+    // Здесь можно добавить отправку данных на сервер / в телеграм-бот
+    ok.style.display = 'inline';
+    form.reset();
+  });
+
+  email.addEventListener('input', function () {
+    err.style.display = 'none';
+    email.classList.remove('invalid');
+  });
+
+  // Подсветка активного пункта меню при прокрутке
+  const links = document.querySelectorAll('.menu a');
+  window.addEventListener('scroll', function () {
+    let current = 'home';
+    document.querySelectorAll('section, header.hero').forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  });
+</script>
+</body>
+</html>
